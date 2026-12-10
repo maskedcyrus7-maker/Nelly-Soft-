@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Nelly Soft Movies - Discover and enjoy your favourite movies.">
+  <title>Nelly Soft Movies | Your Cinema World</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">
+      NELLY <span>SOFT</span> MOVIES
+    </a>
+
+    <nav class="navigation">
+      <a href="#home">Home</a>
+      <a href="#movies">Movies</a>
+      <a href="#categories">Categories</a>
+      <a href="#subscription">Subscription</a>
+    </nav>
+
+    <a href="#subscription" class="subscribe-btn">Subscribe</a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="tagline">WELCOME TO NELLY SOFT MOVIES</p>
+        <h1>Your Cinema.<br><span>Your World.</span></h1>
+        <p>
+          Discover amazing movies, explore different genres
+          and enjoy entertainment wherever you are.
+        </p>
+        <a href="#movies" class="primary-btn">Explore Movies</a>
+      </div>
+    </section>
+
+    <section class="search-section">
+      <input
+        type="search"
+        id="movieSearch"
+        placeholder="Search for movies..."
+        aria-label="Search movies">
+    </section>
+
+    <section class="section" id="categories">
+      <h2>Explore Categories</h2>
+      <div class="category-list">
+        <button class="category-btn" data-category="All">All Movies</button>
+        <button class="category-btn" data-category="Action">Action</button>
+        <button class="category-btn" data-category="Drama">Drama</button>
+        <button class="category-btn" data-category="Comedy">Comedy</button>
+        <button class="category-btn" data-category="Romance">Romance</button>
+        <button class="category-btn" data-category="Horror">Horror</button>
+        <button class="category-btn" data-category="Adventure">Adventure</button>
+      </div>
+    </section>
+
+    <section class="section" id="movies">
+      <div class="section-heading">
+        <h2>Discover Movies</h2>
+        <p>Explore our movie collection.</p>
+      </div>
+
+      <div id="movieList" class="movie-grid">
+        <p class="loading-message">Loading movies...</p>
+      </div>
+
+      <p id="noMovies" hidden>No movies found.</p>
+    </section>
+
+    <section class="subscription-section" id="subscription">
+      <div class="subscription-content">
+        <p class="tagline">UNLIMITED ENTERTAINMENT</p>
+        <h2>Enjoy More with Premium</h2>
+        <p>
+          Browse movies for free. Subscribe to unlock movie downloads.
+        </p>
+
+        <div class="price">
+          UGX 5,000 <span>/ 30 days</span>
+        </div>
+
+        <ul>
+          <li>✓ Free movie browsing</li>
+          <li>✓ Access to subscriber downloads</li>
+          <li>✓ 30-day subscription</li>
+          <li>✓ MTN Mobile Money and Airtel Money support</li>
+        </ul>
+
+        <button id="subscribeButton" class="primary-btn">
+          Get Premium
+        </button>
+        <p class="payment-note">
+          Payments will be securely processed after payment integration.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <h2>NELLY <span>SOFT</span> MOVIES</h2>
+    <p>Your Cinema. Your World.</p>
+    <p>© <span id="currentYear"></span> Nelly Soft Movies. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
