@@ -2,112 +2,123 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090909">
-  <meta name="description" content="Nelly Soft Movies - Discover and enjoy your favourite movies.">
-  <title>Nelly Soft Movies | Your Cinema World</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<title>Nelly Soft | Entertainment</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090b12;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px 5%;display:flex;justify-content:space-between;align-items:center;background:#111522;position:sticky;top:0;z-index:10}
+.logo{font-size:25px;font-weight:bold;color:#f5b942}
+.logo span{color:white}
+nav a{color:white;text-decoration:none;margin-left:15px;font-size:13px}
+.hero{padding:65px 6%;min-height:340px;background:linear-gradient(90deg,#090b12 15%,#090b12bb),url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1400') center/cover}
+.hero h1{font-size:38px;margin-bottom:15px}
+.hero p{color:#ddd;max-width:450px;line-height:1.6;margin-bottom:22px}
+.btn{background:#f5b942;color:#111;padding:12px 22px;border:0;border-radius:5px;font-weight:bold;text-decoration:none;display:inline-block}
+main{padding:25px 5%}
+.search{width:100%;padding:15px;border-radius:7px;border:1px solid #333;background:#171d2b;color:white;margin-bottom:25px;font-size:15px}
+h2{font-size:21px;margin:20px 0}
+.categories{display:flex;gap:10px;overflow-x:auto;padding-bottom:12px}
+.category{background:#1a2030;border:1px solid #333;color:white;padding:10px 17px;border-radius:20px;white-space:nowrap;cursor:pointer}
+.category.active{background:#f5b942;color:#111}
+.movies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.movie{background:#151b29;border-radius:9px;overflow:hidden}
+.movie img{width:100%;height:190px;object-fit:cover;display:block}
+.movie-info{padding:12px}
+.movie h3{font-size:15px;margin-bottom:7px}
+.movie p{font-size:12px;color:#aaa;margin-bottom:10px}
+.movie button{background:#f5b942;border:0;padding:9px;width:100%;border-radius:5px;font-weight:bold}
+.empty{color:#aaa;padding:20px 0;grid-column:1/-1}
+footer{margin-top:40px;padding:30px;text-align:center;background:#111522;color:#aaa;font-size:13px;line-height:2}
+@media(min-width:700px){.movies{grid-template-columns:repeat(4,minmax(0,1fr))}.hero h1{font-size:52px}}
+</style>
 </head>
 <body>
 
-  <header class="header">
-    <a href="index.html" class="logo">
-      NELLY <span>SOFT</span> MOVIES
-    </a>
+<header>
+<div class="logo">NELLY <span>SOFT</span></div>
+<nav>
+<a href="#home">Home</a>
+<a href="#movies">Movies</a>
+<a href="#categories">Categories</a>
+</nav>
+</header>
 
-    <nav class="navigation">
-      <a href="#home">Home</a>
-      <a href="#movies">Movies</a>
-      <a href="#categories">Categories</a>
-      <a href="#subscription">Subscription</a>
-    </nav>
+<section class="hero" id="home">
+<h1>Entertainment<br>Without Limits.</h1>
+<p>Discover movies, explore entertainment and enjoy a world of stories with Nelly Soft.</p>
+<a href="#movies" class="btn">Explore Movies</a>
+</section>
 
-    <a href="#subscription" class="subscribe-btn">Subscribe</a>
-  </header>
+<main>
+<input class="search" id="search" type="search" placeholder="Search movies...">
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-content">
-        <p class="tagline">WELCOME TO NELLY SOFT MOVIES</p>
-        <h1>Your Cinema.<br><span>Your World.</span></h1>
-        <p>
-          Discover amazing movies, explore different genres
-          and enjoy entertainment wherever you are.
-        </p>
-        <a href="#movies" class="primary-btn">Explore Movies</a>
-      </div>
-    </section>
+<h2 id="categories">Explore Categories</h2>
+<div class="categories">
+<button class="category active" data-category="All">All</button>
+<button class="category" data-category="Action">Action</button>
+<button class="category" data-category="Drama">Drama</button>
+<button class="category" data-category="Comedy">Comedy</button>
+<button class="category" data-category="Romance">Romance</button>
+<button class="category" data-category="Adventure">Adventure</button>
+</div>
 
-    <section class="search-section">
-      <input
-        type="search"
-        id="movieSearch"
-        placeholder="Search for movies..."
-        aria-label="Search movies">
-    </section>
+<h2 id="movies">Featured Movies</h2>
+<div class="movies" id="movieList">
+<div class="movie" data-title="Featured Movie One" data-category="Action">
+<img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500" alt="Cinema">
+<div class="movie-info"><h3>Featured Movie One</h3><p>Action • Featured</p><button onclick="comingSoon()">View Details</button></div>
+</div>
+<div class="movie" data-title="Featured Movie Two" data-category="Drama">
+<img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=500" alt="Cinema">
+<div class="movie-info"><h3>Featured Movie Two</h3><p>Drama • Featured</p><button onclick="comingSoon()">View Details</button></div>
+</div>
+<div class="movie" data-title="Featured Movie Three" data-category="Comedy">
+<img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=500" alt="Cinema">
+<div class="movie-info"><h3>Featured Movie Three</h3><p>Comedy • Featured</p><button onclick="comingSoon()">View Details</button></div>
+</div>
+<div class="movie" data-title="Featured Movie Four" data-category="Romance">
+<img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=500" alt="Cinema">
+<div class="movie-info"><h3>Featured Movie Four</h3><p>Romance • Featured</p><button onclick="comingSoon()">View Details</button></div>
+</div>
+</div>
+</main>
 
-    <section class="section" id="categories">
-      <h2>Explore Categories</h2>
-      <div class="category-list">
-        <button class="category-btn" data-category="All">All Movies</button>
-        <button class="category-btn" data-category="Action">Action</button>
-        <button class="category-btn" data-category="Drama">Drama</button>
-        <button class="category-btn" data-category="Comedy">Comedy</button>
-        <button class="category-btn" data-category="Romance">Romance</button>
-        <button class="category-btn" data-category="Horror">Horror</button>
-        <button class="category-btn" data-category="Adventure">Adventure</button>
-      </div>
-    </section>
+<footer>
+<strong>NELLY SOFT</strong><br>
+Your entertainment destination.<br>
+© 2026 Nelly Soft. All rights reserved.
+</footer>
 
-    <section class="section" id="movies">
-      <div class="section-heading">
-        <h2>Discover Movies</h2>
-        <p>Explore our movie collection.</p>
-      </div>
+<script>
+let selectedCategory="All";
+const search=document.getElementById("search");
+const cards=document.querySelectorAll(".movie");
 
-      <div id="movieList" class="movie-grid">
-        <p class="loading-message">Loading movies...</p>
-      </div>
+function filterMovies(){
+const term=search.value.toLowerCase();
+cards.forEach(card=>{
+const matchesName=card.dataset.title.toLowerCase().includes(term);
+const matchesCategory=selectedCategory==="All"||card.dataset.category===selectedCategory;
+card.style.display=matchesName&&matchesCategory?"block":"none";
+});
+}
 
-      <p id="noMovies" hidden>No movies found.</p>
-    </section>
+search.addEventListener("input",filterMovies);
+document.querySelectorAll(".category").forEach(button=>{
+button.addEventListener("click",()=>{
+document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+selectedCategory=button.dataset.category;
+filterMovies();
+});
+});
 
-    <section class="subscription-section" id="subscription">
-      <div class="subscription-content">
-        <p class="tagline">UNLIMITED ENTERTAINMENT</p>
-        <h2>Enjoy More with Premium</h2>
-        <p>
-          Browse movies for free. Subscribe to unlock movie downloads.
-        </p>
-
-        <div class="price">
-          UGX 5,000 <span>/ 30 days</span>
-        </div>
-
-        <ul>
-          <li>✓ Free movie browsing</li>
-          <li>✓ Access to subscriber downloads</li>
-          <li>✓ 30-day subscription</li>
-          <li>✓ MTN Mobile Money and Airtel Money support</li>
-        </ul>
-
-        <button id="subscribeButton" class="primary-btn">
-          Get Premium
-        </button>
-        <p class="payment-note">
-          Payments will be securely processed after payment integration.
-        </p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <h2>NELLY <span>SOFT</span> MOVIES</h2>
-    <p>Your Cinema. Your World.</p>
-    <p>© <span id="currentYear"></span> Nelly Soft Movies. All rights reserved.</p>
-  </footer>
-
-  <script src="script.js"></script>
+function comingSoon(){
+alert("Movie details will be available soon on Nelly Soft!");
+}
+</script>
 </body>
 </html>
