@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<title>Nelly Soft | Admin Portal</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090b12;color:#fff;font-family:Arial,sans-serif}
+header{background:#151b29;padding:20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #30384a}
+.logo{font-size:23px;font-weight:bold;color:#f5b942}
+.logo span{color:white}
+header small{color:#aaa}
+.container{max-width:850px;margin:auto;padding:20px}
+h1{font-size:25px;margin:15px 0 8px}
+.intro{color:#aaa;font-size:14px;line-height:1.6;margin-bottom:25px}
+.section{background:#151b29;border:1px solid #30384a;padding:18px;border-radius:10px;margin-bottom:20px}
+.section h2{font-size:18px;color:#f5b942;margin-bottom:18px}
+label{display:block;font-size:13px;color:#ddd;margin:14px 0 7px}
+input,select,textarea{width:100%;background:#0d1220;border:1px solid #39445a;color:white;padding:13px;border-radius:6px;font-size:14px}
+textarea{min-height:100px;resize:vertical}
+input[type=file]{padding:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{border:0;padding:14px;border-radius:6px;font-weight:bold;cursor:pointer}
+.primary{background:#f5b942;color:#111;width:100%;margin-top:15px}
+.secondary{background:#273247;color:white;width:100%;margin-top:10px}
+.preview{margin-top:12px;max-width:100%;border-radius:8px;display:none}
+.notice{background:#302817;border:1px solid #765b25;padding:13px;border-radius:7px;color:#f5d48b;font-size:13px;line-height:1.6;margin-bottom:20px}
+.status{color:#8de2a4;font-size:13px;margin-top:8px}
+#result{display:none;background:#101d19;border:1px solid #315e42;padding:15px;border-radius:8px;margin-top:15px;line-height:1.8}
+footer{text-align:center;color:#777;padding:25px;font-size:12px}
+@media(max-width:500px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">NELLY <span>SOFT</span></div>
+<small>ADMIN PORTAL</small>
+</header>
+
+<div class="container">
+
+<h1>Movie Management</h1>
+<p class="intro">Add movie information, cast, artwork and video content to your Nelly Soft entertainment platform.</p>
+
+<div class="notice">
+<strong>Storage setup pending:</strong> This page currently previews files selected on your phone. Movies are not yet uploaded to permanent online storage or published to customers.
+</div>
+
+<form id="movieForm">
+
+<div class="section">
+<h2>01. Basic Movie Information</h2>
+
+<label>Movie Title *</label>
+<input id="title" type="text" placeholder="Enter movie title" required>
+
+<div class="grid">
+<div>
+<label>Movie Category *</label>
+<select id="category" required>
+<option value="">Select category</option>
+<option>Action</option>
+<option>Adventure</option>
+<option>Comedy</option>
+<option>Drama</option>
+<option>Romance</option>
+<option>Horror</option>
+<option>Thriller</option>
+<option>Science Fiction</option>
+<option>Documentary</option>
+<option>Animation</option>
+<option>Other</option>
+</select>
+</div>
+<div>
+<label>Release Year</label>
+<input id="year" type="number" placeholder="2026" min="1900" max="2100">
+</div>
+</div>
+
+<label>Movie Description / Synopsis *</label>
+<textarea id="description" placeholder="Describe the movie story..." required></textarea>
+
+<div class="grid">
+<div>
+<label>Movie Duration</label>
+<input id="duration" placeholder="e.g. 2 hours 15 minutes">
+</div>
+<div>
+<label>Language</label>
+<input id="language" placeholder="e.g. English">
+</div>
+<div>
+<label>Country of Production</label>
+<input id="country" placeholder="e.g. Uganda">
+</div>
+<div>
+<label>Age Rating</label>
+<select id="rating">
+<option>Not specified</option>
+<option>G</option>
+<option>PG</option>
+<option>PG-13</option>
+<option>16+</option>
+<option>18+</option>
+</select>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h2>02. Film Stars & Production</h2>
+
+<label>Main Actors / Film Stars</label>
+<textarea id="actors" placeholder="Enter actors' names, separated by commas"></textarea>
+
+<label>Supporting Actors</label>
+<input id="supporting" placeholder="Supporting cast">
+
+<div class="grid">
+<div>
+<label>Director</label>
+<input id="director" placeholder="Director's name">
+</div>
+<div>
+<label>Producer</label>
+<input id="producer" placeholder="Producer's name">
+</div>
+</div>
+
+<label>Production Company</label>
+<input id="company" placeholder="Production company">
+</div>
+
+<div class="section">
+<h2>03. Movie Pictures & Artwork</h2>
+
+<label>Main Movie Poster *</label>
+<input id="poster" type="file" accept="image/*" required>
+<img id="posterPreview" class="preview" alt="Poster preview">
+
+<label>Featured Homepage Banner</label>
+<input id="banner" type="file" accept="image/*">
+<img id="bannerPreview" class="preview" alt="Banner preview">
+
+<label>Additional Promotional Pictures</label>
+<input id="gallery" type="file" accept="image/*" multiple>
+<p class="status" id="galleryStatus"></p>
+</div>
+
+<div class="section">
+<h2>04. Actual Movie Video</h2>
+
+<label>Upload Movie Video *</label>
+<input id="video" type="file" accept="video/*" required>
+
+<div id="videoInfo" class="status"></div>
+
+<label>Movie Video Quality</label>
+<select id="quality">
+<option>480p</option>
+<option selected>720p HD</option>
+<option>1080p Full HD</option>
+<option>4K Ultra HD</option>
+</select>
+
+<label>Movie File Size</label>
+<input id="filesize" readonly placeholder="Automatically calculated after selecting video">
+
+<label>Video Format</label>
+<input id="format" readonly placeholder="Automatically detected">
+
+</div>
+
+<div class="section">
+<h2>05. Publishing Settings</h2>
+
+<label>Movie Access</label>
+<select id="access">
+<option>Premium - Subscribers only</option>
+<option>Free movie</option>
+</select>
+
+<label>Movie Status</label>
+<select id="status">
+<option>Draft - Not published</option>
+<option>Ready for review</option>
+</select>
+
+<button type="button" class="secondary" onclick="previewMovie()">PREVIEW MOVIE INFORMATION</button>
+<button type="submit" class="primary">SAVE MOVIE DETAILS</button>
+
+<div id="result">
+<strong>Movie information preview</strong>
+<div id="summary"></div>
+<p class="status">Preview only. Online saving and publishing are not connected yet.</p>
+</div>
+
+</div>
+
+</form>
+</div>
+
+<footer>
+NELLY SOFT ADMIN PORTAL<br>
+© 2026 Nelly Soft
+</footer>
+
+<script>
+function previewImage(input,previewId){
+const file=input.files[0];
+const preview=document.getElementById(previewId);
+if(!file)return;
+if(!file.type.startsWith("image/")){
+alert("Please select a valid image.");
+input.value="";
+return;
+}
+preview.src=URL.createObjectURL(file);
+preview.style.display="block";
+}
+
+poster.addEventListener("change",()=>previewImage(poster, "posterPreview"));
+banner.addEventListener("change",()=>previewImage(banner, "bannerPreview"));
+
+gallery.addEventListener("change",()=>{
+galleryStatus.textContent=gallery.files.length+" promotional picture(s) selected.";
+});
+
+video.addEventListener("change",()=>{
+const file=video.files[0];
+if(!file)return;
+
+if(!file.type.startsWith("video/")){
+alert("Please select a valid video.");
+video.value="";
+return;
+}
+
+filesize.value=(file.size/1024/1024).toFixed(2)+" MB";
+format.value=file.name.split(".").pop().toUpperCase();
+videoInfo.textContent="Selected video: "+file.name;
+});
+
+function previewMovie(){
+if(!title.value.trim()||!category.value||!description.value.trim()){
+alert("Please enter the movie title, category and description.");
+return;
+}
+
+summary.innerHTML=
+"<p><b>Title:</b> "+escapeHTML(title.value)+"</p>"+
+"<p><b>Category:</b> "+escapeHTML(category.value)+"</p>"+
+"<p><b>Year:</b> "+escapeHTML(year.value)+"</p>"+
+"<p><b>Duration:</b> "+escapeHTML(duration.value)+"</p>"+
+"<p><b>Stars:</b> "+escapeHTML(actors.value)+"</p>"+
+"<p><b>Director:</b> "+escapeHTML(director.value)+"</p>"+
+"<p><b>Video size:</b> "+escapeHTML(filesize.value)+"</p>"+
+"<p><b>Access:</b> "+escapeHTML(access.value)+"</p>";
+
+result.style.display="block";
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,function(c){
+return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+});
+}
+
+movieForm.addEventListener("submit",function(e){
+e.preventDefault();
+previewMovie();
+alert("Movie details previewed. Permanent online storage and publishing must be connected before saving real movies.");
+});
+</script>
+
+</body>
+</html>
