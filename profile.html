@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nelly Soft - My Profile</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #09090b;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding-bottom: 85px;
+}
+
+header {
+  height: 90px;
+  background: #101012;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 22px;
+  border-bottom: 1px solid #292929;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.logo-icon {
+  background: #e50914;
+  border-radius: 50%;
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  font-size: 25px;
+}
+
+.logo span {
+  color: #e50914;
+}
+
+header a {
+  color: white;
+  text-decoration: none;
+  font-size: 24px;
+}
+
+main {
+  padding: 25px 20px;
+}
+
+h2 {
+  font-size: 25px;
+  margin-bottom: 35px;
+}
+
+.card {
+  background: #111113;
+  border: 1px solid #303039;
+  border-radius: 25px;
+  padding: 25px 20px;
+  margin-bottom: 30px;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.avatar {
+  width: 95px;
+  height: 95px;
+  background: #391416;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #ff424d;
+  font-size: 42px;
+}
+
+.email {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 12px;
+  background: #27313d;
+  padding: 9px 15px;
+  border-radius: 25px;
+  font-size: 12px;
+}
+
+.member {
+  color: #888;
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #303039;
+  margin-top: 35px;
+  padding-top: 25px;
+  text-align: center;
+}
+
+.stats div {
+  border-right: 1px solid #303039;
+}
+
+.stats div:last-child {
+  border: none;
+}
+
+.stats strong {
+  font-size: 23px;
+}
+
+.stats p {
+  color: #888;
+  font-size: 12px;
+}
+
+.premium {
+  background: linear-gradient(135deg, #3d1114, #1e0b0d);
+  border: 1px solid #9b252b;
+  border-radius: 25px;
+  padding: 30px 22px;
+  margin-bottom: 30px;
+}
+
+.premium h3 {
+  font-size: 22px;
+}
+
+.premium p {
+  color: #d1c1c1;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.price {
+  font-size: 28px;
+  font-weight: bold;
+  color: white;
+  margin: 20px 0;
+}
+
+.price small {
+  font-size: 13px;
+  color: #bbb;
+}
+
+button {
+  background: #e50914;
+  color: white;
+  border: none;
+  border-radius: 15px;
+  padding: 17px 25px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.secondary {
+  background: transparent;
+  border: 1px solid #555;
+  margin-left: 8px;
+}
+
+.referral {
+  background: #111113;
+  border: 1px solid #303039;
+  border-radius: 23px;
+  padding: 25px 20px;
+  margin-bottom: 30px;
+}
+
+.referral p {
+  color: #aaa;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.referral-code {
+  background: #09090b;
+  padding: 17px;
+  border-radius: 12px;
+  border: 1px solid #444;
+  margin: 15px 0;
+  color: #ff525b;
+  text-align: center;
+}
+
+.payment {
+  color: #bbb;
+  font-size: 13px;
+  line-height: 2;
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #101012;
+  border-top: 1px solid #333;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 3px 10px;
+  z-index: 10;
+}
+
+nav a {
+  text-decoration: none;
+  color: #888;
+  text-align: center;
+  font-size: 10px;
+}
+
+nav a span {
+  display: block;
+  font-size: 23px;
+  margin-bottom: 5px;
+}
+
+nav a.active {
+  color: #ff343e;
+}
+
+@media(max-width: 380px) {
+  .avatar {
+    width: 70px;
+    height: 70px;
+  }
+  .email {
+    font-size: 12px;
+  }
+  button {
+    padding: 14px 17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">▶</div>
+    <div>NELLY <span>SOFT</span></div>
+  </div>
+  <a href="index.html">⌂</a>
+</header>
+
+<main>
+
+<h2>My Profile</h2>
+
+<section class="card">
+
+  <div class="user">
+    <div class="avatar">♙</div>
+
+    <div>
+      <div class="email" id="userEmail">
+        Sign in to view your account
+      </div>
+
+      <div class="status" id="accountStatus">
+        Free Account
+      </div>
+
+      <div class="member" id="memberSince">
+        Welcome to Nelly Soft
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div>
+      <strong>0m</strong>
+      <p>Watch Time</p>
+    </div>
+
+    <div>
+      <strong>0</strong>
+      <p>Referrals</p>
+    </div>
+
+    <div>
+      <strong>0</strong>
+      <p>Free Movies</p>
+    </div>
+  </div>
+
+</section>
+
+<section class="premium">
+
+  <h3>Unlock Premium</h3>
+
+  <p>
+    Subscribe to enjoy unlimited movies and series.
+    Download your favourite entertainment with an
+    active subscription.
+  </p>
+
+  <div class="price">
+    UGX 5,000 <small>/ 30 days</small>
+  </div>
+
+  <button onclick="subscribe()">
+    Subscribe Now
+  </button>
+
+  <button class="secondary"
+    onclick="document.getElementById('referrals').scrollIntoView()">
+    Refer Friends
+  </button>
+
+  <p>✓ Unlimited movie access</p>
+  <p>✓ Download movies</p>
+  <p>✓ 30 days membership</p>
+
+  <div class="payment">
+    Payment methods:<br>
+    MTN Mobile Money<br>
+    Airtel Money
+  </div>
+
+</section>
+
+<section class="referral" id="referrals">
+
+  <h3>Refer Friends & Earn</h3>
+
+  <p>
+    Invite your friends to Nelly Soft and
+    enjoy rewards when they join.
+  </p>
+
+  <p>YOUR REFERRAL CODE</p>
+
+  <div class="referral-code" id="referralCode">
+    NS-000001
+  </div>
+
+  <button onclick="copyReferral()">
+    Copy Referral Code
+  </button>
+
+</section>
+
+</main>
+
+<nav>
+  <a href="index.html">
+    <span>⌂</span>Home
+  </a>
+
+  <a href="index.html#movies">
+    <span>▦</span>Movies
+  </a>
+
+  <a href="index.html#series">
+    <span>▣</span>Series
+  </a>
+
+  <a href="index.html#categories">
+    <span>⊞</span>Categories
+  </a>
+
+  <a href="profile.html" class="active">
+    <span>♙</span>Profile
+  </a>
+</nav>
+
+<script>
+function subscribe() {
+  alert(
+    "Subscription: UGX 5,000 for 30 days. Payment integration will be connected next."
+  );
+}
+
+function copyReferral() {
+  const code = document.getElementById("referralCode").innerText;
+
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(code)
+      .then(() => alert("Referral code copied!"))
+      .catch(() => alert("Please copy: " + code));
+  } else {
+    alert("Your referral code is: " + code);
+  }
+}
+</script>
+
+</body>
+</html>
