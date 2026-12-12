@@ -37,19 +37,35 @@ footer{text-align:center;color:#777;padding:25px;font-size:12px}
 </head>
 
 <body>
+<div id="adminLogin" style="max-width:400px;margin:80px auto;padding:25px;background:#171717;color:white;border-radius:12px;">
+
+<h2>Nelly Soft Admin</h2>
+<p>Sign in to manage movies</p>
+
+<input type="email" id="adminEmail" placeholder="Admin Email" style="width:100%;padding:12px;margin:10px 0;">
+
+<input type="password" id="adminPassword" placeholder="Password" style="width:100%;padding:12px;margin:10px 0;">
+
+<button onclick="adminLoginUser()" style="width:100%;padding:12px;background:#e50914;color:white;border:0;">
+Login
+</button>
+
+<p id="loginMessage"></p>
+
+</div>
 
 <header>
 <div class="logo">NELLY <span>SOFT</span></div>
 <small>ADMIN PORTAL</small>
 </header>
 
-<div class="container">
+<div class="container" id="adminDashboard" style="display:none;">
 
 <h1>Movie Management</h1>
 <p class="intro">Add movie information, cast, artwork and video content to your Nelly Soft entertainment platform.</p>
 
 <div class="notice">
-<strong>Storage setup pending:</strong> This page currently previews files selected on your phone. Movies are not yet uploaded to permanent online storage or published to customers.
+<strong>Storage connected:</strong> Movie videos, posters, banners and promotional pictures are uploaded to Cloudinary and movie information is saved in Firebase.
 </div>
 
 <form id="movieForm">
@@ -230,6 +246,46 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 
 const db = firebase.firestore();
+const auth = firebase.auth();
+auth.onAuthStateChanged(function(user) {
+
+  const login = document.getElementById("adminLogin");
+  const dashboard = document.getElementById("adminDashboard");
+
+  if (user && user.uid === "m68PavFki8Obwlmrow423fjAtXT2") {
+    login.style.display = "none";
+    dashboard.style.display = "block";
+  } else {
+    login.style.display = "block";
+    dashboard.style.display = "none";
+  }
+
+});
+
+async function adminLoginUser() {
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const message = document.getElementById("loginMessage");
+
+  message.textContent = "Signing in...";
+
+  try {
+    const result = await auth.signInWithEmailAndPassword(email, password);
+
+    if (result.user.uid !== "m68PavFki8Obwlmrow423fjAtXT2") {
+      await auth.signOut();
+      message.textContent = "Access denied. Admin only.";
+      return;
+    }
+
+    document.getElementById("adminLogin").style.display = "none";
+document.getElementById("adminDashboard").style.display = "block";
+    message.textContent = "";
+
+  } catch (error) {
+    message.textContent = error.message;
+  }
+}
 
 console.log("Nelly Soft Firebase connected!");
 
@@ -366,13 +422,36 @@ movieForm.addEventListener("submit", async function(e) {
       uploadedMovieAssets.gallery.push(imageUrl);
     }
 
-    videoInfo.textContent = "All selected files uploaded successfully!";
+    videoInfo.textContent = "Uploads complete! Saving movie...";
 
-    console.log("Cloudinary files:", uploadedMovieAssets);
+const movieData = {
+  title: title.value.trim(),
+  category: category.value,
+  description: description.value.trim(),
+  year: year.value,
+  duration: duration.value,
+  actors: actors.value,
+  director: director.value,
+  filesize: filesize.value,
+  format: format.value,
+  access: access.value,
 
-    previewMovie();
+  videoUrl: uploadedMovieAssets.video,
+  posterUrl: uploadedMovieAssets.poster || "",
+  bannerUrl: uploadedMovieAssets.banner || "",
+  gallery: uploadedMovieAssets.gallery || [],
 
-    alert("Cloudinary upload successful!");
+  createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+  status: "published"
+};
+
+await db.collection("movies").add(movieData);
+
+videoInfo.textContent = "Movie saved and published successfully!";
+
+previewMovie();
+
+alert("Congratulations! Your movie has been published.");
 
   } catch (error) {
     console.error(error);
