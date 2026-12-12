@@ -392,25 +392,66 @@ nav a.active {
   </a>
 </nav>
 
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAlKr0Mzvlvat0HPtd3GzOSJT39t7EpcSY",
+  authDomain: "nelly-soft.firebaseapp.com",
+  projectId: "nelly-soft",
+  storageBucket: "nelly-soft.firebasestorage.app",
+  messagingSenderId: "137872980393",
+  appId: "1:137872980393:web:631bf445f5db095a7a2cb8",
+  measurementId: "G-75G8N6WPN7"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const db = firebase.firestore();
+
+auth.onAuthStateChanged(function(user) {
+
+  if (user) {
+    document.getElementById("userEmail").textContent =
+      user.email || "Nelly Soft User";
+
+    document.getElementById("accountStatus").textContent =
+      "Free Account";
+
+    if (user.metadata.creationTime) {
+      document.getElementById("memberSince").textContent =
+        "Member since " +
+        new Date(user.metadata.creationTime).toLocaleDateString();
+    }
+
+  } else {
+    document.getElementById("userEmail").textContent =
+      "Not signed in";
+
+    document.getElementById("accountStatus").textContent =
+      "Guest Account";
+
+    document.getElementById("memberSince").textContent =
+      "Sign in to access your profile";
+  }
+});
+
 function subscribe() {
-  alert(
-    "Subscription: UGX 5,000 for 30 days. Payment integration will be connected next."
-  );
+  alert("Subscription payment setup is coming next!");
 }
 
 function copyReferral() {
   const code = document.getElementById("referralCode").innerText;
 
-  if (navigator.clipboard) {
-    navigator.clipboard.writeText(code)
-      .then(() => alert("Referral code copied!"))
-      .catch(() => alert("Please copy: " + code));
-  } else {
-    alert("Your referral code is: " + code);
-  }
+  navigator.clipboard.writeText(code)
+    .then(() => alert("Referral code copied!"))
+    .catch(() => alert("Your code is " + code));
 }
 </script>
-
 </body>
 </html>
+
