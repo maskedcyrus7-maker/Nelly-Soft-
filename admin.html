@@ -212,7 +212,27 @@ NELLY SOFT ADMIN PORTAL<br>
 © 2026 Nelly Soft
 </footer>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
 <script>
+// FIREBASE CONNECTION
+const firebaseConfig = {
+  apiKey: "AIzaSyAlKr0Mzvlvat0HPtd3GzOSJT39t7EpcSY",
+  authDomain: "nelly-soft.firebaseapp.com",
+  projectId: "nelly-soft",
+  storageBucket: "nelly-soft.firebasestorage.app",
+  messagingSenderId: "137872980393",
+  appId: "1:137872980393:web:631bf445f5db095a7a2cb8",
+  measurementId: "G-75G8N6WPN7"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const db = firebase.firestore();
+
+console.log("Nelly Soft Firebase connected!");
+
 function previewImage(input,previewId){
 const file=input.files[0];
 const preview=document.getElementById(previewId);
