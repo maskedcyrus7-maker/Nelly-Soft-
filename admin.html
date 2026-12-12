@@ -273,11 +273,96 @@ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
 });
 }
 
-movieForm.addEventListener("submit",function(e){
-e.preventDefault();
-previewMovie();
-alert("Movie details previewed. Permanent online storage and publishing must be connected before saving real movies.");
+
+const CLOUDINARY_CLOUD_NAME = "r49reooz";
+const CLOUDINARY_UPLOAD_PRESET = "nellysoft_unsigned";
+
+async function uploadToCloudinary(file, resourceType) {
+  const url = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/${resourceType}/upload`;
+
+  const data = new FormData();
+  data.append("file", file);
+  data.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+
+  const response = await fetch(url, {
+    method: "POST",
+    body: data
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.error?.message || "Upload failed");
+  }
+
+  return result.secure_url;
+}
+
+let uploadedMovieAssets = {};
+
+movieForm.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  if (!title.value.trim() || !category.value || !description.value.trim()) {
+    alert("Enter the movie title, category and description.");
+    return;
+  }
+
+  if (!video.files[0]) {
+    alert("Please select a movie video.");
+    return;
+  }
+
+  const submitButton = movieForm.querySelector('[type="submit"]');
+  if (submitButton) submitButton.disabled = true;
+
+  videoInfo.textContent = "Uploading movie video... Please wait.";
+
+  try {
+    uploadedMovieAssets = {};
+
+    uploadedMovieAssets.video = await uploadToCloudinary(
+      video.files[0], "video"
+    );
+
+    videoInfo.textContent = "Video uploaded! Uploading pictures...";
+
+    if (poster.files[0]) {
+      uploadedMovieAssets.poster = await uploadToCloudinary(
+        poster.files[0], "image"
+      );
+    }
+
+    if (banner.files[0]) {
+      uploadedMovieAssets.banner = await uploadToCloudinary(
+        banner.files[0], "image"
+      );
+    }
+
+    uploadedMovieAssets.gallery = [];
+
+    for (const file of gallery.files) {
+      const imageUrl = await uploadToCloudinary(file, "image");
+      uploadedMovieAssets.gallery.push(imageUrl);
+    }
+
+    videoInfo.textContent = "All selected files uploaded successfully!";
+
+    console.log("Cloudinary files:", uploadedMovieAssets);
+
+    previewMovie();
+
+    alert("Cloudinary upload successful!");
+
+  } catch (error) {
+    console.error(error);
+    videoInfo.textContent = "Upload failed: " + error.message;
+    alert("Upload failed: " + error.message);
+  } finally {
+    if (submitButton) submitButton.disabled = false;
+  }
 });
+
 </script>
 
 </body>
