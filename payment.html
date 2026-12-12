@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nelly Soft - Subscription Payment</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #09090b;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 450px;
+  margin: 35px auto;
+}
+
+.logo {
+  text-align: center;
+  font-size: 25px;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+.logo span {
+  color: #e50914;
+}
+
+.card {
+  background: #151518;
+  border: 1px solid #333;
+  border-radius: 20px;
+  padding: 25px;
+}
+
+h2 {
+  text-align: center;
+}
+
+.description {
+  color: #aaa;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.price {
+  text-align: center;
+  font-size: 30px;
+  font-weight: bold;
+  color: #ff343e;
+  margin: 25px 0;
+}
+
+.payment-number {
+  background: #271113;
+  border: 1px solid #a72a30;
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  margin: 20px 0;
+}
+
+.payment-number h3 {
+  color: #ff424c;
+}
+
+.number {
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.copy {
+  background: #333;
+  margin-top: 12px;
+  padding: 10px 18px;
+}
+
+.instructions {
+  color: #ccc;
+  font-size: 14px;
+  line-height: 2;
+}
+
+label {
+  display: block;
+  margin: 18px 0 8px;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  background: #09090b;
+  border: 1px solid #444;
+  border-radius: 10px;
+  color: white;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 12px;
+  background: #e50914;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.back {
+  display: block;
+  text-align: center;
+  color: #aaa;
+  margin-top: 25px;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">
+NELLY <span>SOFT</span>
+</div>
+
+<div class="card">
+
+<h2>Unlock Premium</h2>
+
+<p class="description">
+Enjoy your favourite movies and series.
+Subscribe for 30 days.
+</p>
+
+<div class="price">
+UGX 5,000
+</div>
+
+<p class="description">Payment method: Airtel Money</p>
+
+<div class="payment-number">
+
+<h3>Send Money To</h3>
+
+<div class="number" id="paymentNumber">
++256 756 053975
+</div>
+
+<button class="copy" onclick="copyNumber()">
+Copy Number
+</button>
+
+</div>
+
+<h3>Payment Instructions</h3>
+
+<div class="instructions">
+1. Open Airtel Money on your phone.<br>
+2. Select Send Money.<br>
+3. Enter the number shown above.<br>
+4. Send UGX 5,000.<br>
+5. Keep your transaction ID.
+</div>
+
+<form onsubmit="submitPayment(event)">
+
+<label>Your Airtel phone number</label>
+<input type="tel" id="customerPhone"
+placeholder="e.g. 075XXXXXXXX" required>
+
+<label>Airtel Money Transaction ID</label>
+<input type="text" id="transactionId"
+placeholder="Enter transaction ID" required>
+
+<button type="submit">
+Submit Payment Details
+</button>
+
+</form>
+
+<p class="description" style="font-size:12px;">
+Your payment will be reviewed by Nelly Soft administration.
+Your Premium membership starts after payment verification.
+</p>
+
+</div>
+
+<a href="profile.html" class="back">
+← Back to My Profile
+</a>
+
+</div>
+
+<script>
+function copyNumber() {
+  const number = "+256756053975";
+
+  navigator.clipboard.writeText(number)
+    .then(() => alert("Airtel number copied!"))
+    .catch(() => alert("Number: " + number));
+}
+
+function submitPayment(event) {
+  event.preventDefault();
+
+  alert("Payment form is ready. We will connect payment submission to Firebase next.");
+}
+</script>
+
+</body>
+</html>
