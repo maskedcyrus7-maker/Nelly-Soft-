@@ -206,6 +206,24 @@ Your Premium membership starts after payment verification.
 
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAlKr0Mzvlvat0HPtd3GzOSJT39t7EpcSY",
+  authDomain: "nelly-soft.firebaseapp.com",
+  projectId: "nelly-soft",
+  storageBucket: "nelly-soft.firebasestorage.app",
+  messagingSenderId: "137872980393",
+  appId: "1:137872980393:web:631bf445f5db095a7a2cb8",
+  measurementId: "G-75G8N6WPN7"
+};
+
+firebase.initializeApp(firebaseConfig);
+</script>
+
 <script>
 function copyNumber() {
   const number = "+256756053975";
@@ -215,11 +233,46 @@ function copyNumber() {
     .catch(() => alert("Number: " + number));
 }
 
-function submitPayment(event) {
+async function submitPayment(event) {
   event.preventDefault();
 
-  alert("Payment form is ready. We will connect payment submission to Firebase next.");
+  const user = firebase.auth().currentUser;
+
+  if (!user) {
+    alert("Please sign in before submitting payment.");
+    return;
+  }
+
+  const phone = document.getElementById("customerPhone").value.trim();
+  const transactionId = document.getElementById("transactionId").value.trim();
+
+  if (!phone || !transactionId) {
+    alert("Please complete all fields.");
+    return;
+  }
+
+  try {
+    await firebase.firestore().collection("subscriptionPayments").add({
+      userId: user.uid,
+      email: user.email || "",
+      phone: phone,
+      transactionId: transactionId,
+      amount: 5000,
+      paymentMethod: "Airtel Money",
+      status: "pending",
+      submittedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    alert("Payment details submitted! Please wait for administrator verification.");
+
+    event.target.reset();
+
+  } catch (error) {
+    console.error(error);
+    alert("Payment submission failed. Please try again.");
+  }
 }
+
 </script>
 
 </body>
