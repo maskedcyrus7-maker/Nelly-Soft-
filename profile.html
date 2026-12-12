@@ -413,32 +413,60 @@ firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
 
-auth.onAuthStateChanged(function(user) {
 
-  if (user) {
-    document.getElementById("userEmail").textContent =
-      user.email || "Nelly Soft User";
+auth.onAuthStateChanged(async function(user) {
 
-    document.getElementById("accountStatus").textContent =
-      "Free Account";
-
-    if (user.metadata.creationTime) {
-      document.getElementById("memberSince").textContent =
-        "Member since " +
-        new Date(user.metadata.creationTime).toLocaleDateString();
-    }
-
-  } else {
-    document.getElementById("userEmail").textContent =
-      "Not signed in";
-
-    document.getElementById("accountStatus").textContent =
-      "Guest Account";
-
+  if (!user) {
+    document.getElementById("userEmail").textContent = "Not signed in";
+    document.getElementById("accountStatus").textContent = "Guest Account";
     document.getElementById("memberSince").textContent =
       "Sign in to access your profile";
+    return;
   }
+
+  document.getElementById("userEmail").textContent =
+    user.email || "Nelly Soft User";
+
+  document.getElementById("memberSince").textContent =
+    "Member since " +
+    new Date(user.metadata.creationTime).toLocaleDateString();
+
+  try {
+    const doc = await db.collection("subscribers")
+      .doc(user.uid).get();
+
+    if (doc.exists) {
+      const data = doc.data();
+      const expiry = data.expiryDate
+        ? data.expiryDate.toDate()
+        : null;
+
+      if (
+        data.status === "active" &&
+        expiry &&
+        expiry > new Date()
+      ) {
+        document.getElementById("accountStatus").textContent =
+          "Premium Member";
+
+      } else {
+        document.getElementById("accountStatus").textContent =
+          "Subscription Expired";
+      }
+
+    } else {
+      document.getElementById("accountStatus").textContent =
+        "Free Account";
+    }
+
+  } catch (error) {
+    console.error("Subscription check:", error);
+    document.getElementById("accountStatus").textContent =
+      "Free Account";
+  }
+
 });
+
 
 function subscribe() {
   alert("Subscription payment setup is coming next!");
