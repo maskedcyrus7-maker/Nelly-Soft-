@@ -266,14 +266,14 @@ auth.onAuthStateChanged(function(user) {
   const login = document.getElementById("adminLogin");
   const dashboard = document.getElementById("adminDashboard");
 
-  if (user && user.uid === "m68PavFki8Obwlmrow423fjAtXT2") {
+ if (user && user.uid === "m68PavFki8Obwlmrow423fjAtXT2") {
     login.style.display = "none";
     dashboard.style.display = "block";
-  } else {
+    loadSubscriptionPayments();
+} else {
     login.style.display = "block";
     dashboard.style.display = "none";
-loadSubscriptionPayments();
-  }
+}
 
 });
 
