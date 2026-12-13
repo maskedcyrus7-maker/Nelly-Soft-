@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<title>Movie Details | Nelly Soft</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090b12;color:white;font-family:Arial,sans-serif}
+header{padding:18px 5%;background:#151b29;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:bold;color:#e50914}
+.logo span{color:white}
+a{color:#f5b942;text-decoration:none}
+.container{max-width:900px;margin:auto;padding:20px}
+.poster{width:100%;max-height:430px;object-fit:contain;background:#151b29;border-radius:10px}
+h1{margin:20px 0 10px}
+.info{color:#aaa;font-size:14px;line-height:2;margin-bottom:20px}
+.description{line-height:1.7;color:#ddd;margin:20px 0}
+h2{margin:25px 0 15px}
+video{width:100%;border-radius:10px;background:black}
+button{padding:13px 20px;border:0;border-radius:6px;background:#f5b942;font-weight:bold;margin:8px 5px 8px 0}
+.notice{background:#302817;padding:15px;border-radius:8px;color:#f5d48b;margin:15px 0}
+footer{text-align:center;padding:25px;color:#888}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">NELLY <span>SOFT</span></div>
+<a href="index.html">← Back to Movies</a>
+</header>
+
+<div class="container">
+
+<div id="movieContent">
+<p>Loading movie information...</p>
+</div>
+
+</div>
+
+<footer>
+NELLY SOFT © 2026
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAlKr0Mzvlvat0HPtd3GzOSJT39t7EpcSY",
+  authDomain: "nelly-soft.firebaseapp.com",
+  projectId: "nelly-soft",
+  storageBucket: "nelly-soft.firebasestorage.app",
+  messagingSenderId: "137872980393",
+  appId: "1:137872980393:web:631bf445f5db095a7a2cb8",
+  measurementId: "G-75G8N6WPN7"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+const movieId = new URLSearchParams(location.search).get("id");
+const content = document.getElementById("movieContent");
+
+function safe(value) {
+  return String(value || "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+async function loadMovie() {
+  if (!movieId) {
+    content.textContent = "Movie not found.";
+    return;
+  }
+
+  try {
+    const doc = await db.collection("movies").doc(movieId).get();
+
+    if (!doc.exists || doc.data().status !== "published") {
+      content.textContent = "This movie is unavailable.";
+      return;
+    }
+
+    const m = doc.data();
+    const premium = String(m.access || "").toLowerCase().includes("premium");
+
+    content.innerHTML = `
+      <img class="poster" src="${safe(m.posterUrl)}" alt="Movie poster">
+
+      <h1>${safe(m.title)}</h1>
+
+      <div class="info">
+        ${safe(m.category)} • ${safe(m.year)} •
+        ${safe(m.duration)} • ${safe(m.language)}
+      </div>
+
+      <p class="description">${safe(m.description)}</p>
+
+      <h2>Movie Information</h2>
+
+      <div class="info">
+        <p><b>Actors:</b> ${safe(m.actors)}</p>
+        <p><b>Director:</b> ${safe(m.director)}</p>
+        <p><b>Country:</b> ${safe(m.country)}</p>
+        <p><b>Producer:</b> ${safe(m.producer)}</p>
+        <p><b>Age Rating:</b> ${safe(m.rating)}</p>
+      </div>
+
+      <h2>Watch Movie</h2>
+
+      <div id="watchArea"></div>
+    `;
+
+    const watchArea = document.getElementById("watchArea");
+
+    if (!premium) {
+      watchArea.innerHTML = `
+        <video controls playsinline preload="metadata">
+          <source src="${safe(m.videoUrl)}">
+        </video>
+        <a href="${safe(m.videoUrl)}" download>
+          <button>Download Movie</button>
+        </a>
+      `;
+    } else {
+      watchArea.innerHTML = `
+        <div class="notice">
+          This is a premium movie. Subscribe to access it.
+        </div>
+        <a href="payment.html">
+          <button>Subscribe Now</button>
+        </a>
+      `;
+    }
+
+  } catch (error) {
+    console.error(error);
+    content.textContent = "Unable to load movie. Please try again.";
+  }
+}
+
+loadMovie();
+</script>
+
+</body>
+</html>
