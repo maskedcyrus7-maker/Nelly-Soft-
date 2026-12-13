@@ -135,6 +135,8 @@ footer{margin-top:40px;padding:30px;text-align:center;background:#111522;color:#
 
 <h2 id="movies">Featured Movies</h2>
 <div class="movies" id="movieList">
+  <p class="empty">Loading movies...</p>
+</div>
 <div class="movie" data-title="Featured Movie One" data-category="Action">
 <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500" alt="Cinema">
 <div class="movie-info"><h3>Featured Movie One</h3><p>Action • Featured</p><button onclick="comingSoon()">View Details</button></div>
@@ -161,6 +163,23 @@ Your entertainment destination.<br>
 </footer>
 
 <script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAlKr0Mzvlvat0HPtd3GzOSJT39t7EpcSY",
+  authDomain: "nelly-soft.firebaseapp.com",
+  projectId: "nelly-soft",
+  storageBucket: "nelly-soft.firebasestorage.app",
+  messagingSenderId: "137872980393",
+  appId: "1:137872980393:web:631bf445f5db095a7a2cb8",
+  measurementId: "G-75G8N6WPN7"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+</script>
 let selectedCategory="All";
 const search=document.getElementById("search");
 const cards=document.querySelectorAll(".movie");
@@ -184,9 +203,64 @@ filterMovies();
 });
 });
 
-function comingSoon(){
-alert("Movie details will be available soon on Nelly Soft!");
+function loadMovies() {
+  const movieList = document.getElementById("movieList");
+
+  db.collection("movies")
+    .where("status", "==", "published")
+    .onSnapshot(snapshot => {
+
+      movieList.innerHTML = "";
+
+      if (snapshot.empty) {
+        movieList.innerHTML =
+          '<p class="empty">No movies available yet.</p>';
+        return;
+      }
+
+      snapshot.forEach(doc => {
+        const movie = doc.data();
+
+        const card = document.createElement("div");
+        card.className = "movie";
+        card.dataset.title = (movie.title || "").toLowerCase();
+        card.dataset.category = movie.category || "Other";
+
+        card.innerHTML = `
+          <img src="${movie.posterUrl || ''}" alt="Movie poster">
+          <div class="movie-info">
+            <h3>${escapeMovieText(movie.title)}</h3>
+            <p>${escapeMovieText(movie.category)} • ${escapeMovieText(movie.year || "")}</p>
+            <button onclick="viewMovie('${doc.id}')">View Details</button>
+          </div>
+        `;
+
+        movieList.appendChild(card);
+      });
+
+      filterMovies();
+    }, error => {
+      console.error(error);
+      movieList.innerHTML =
+        '<p class="empty">Unable to load movies. Please try again.</p>';
+    });
 }
+
+function escapeMovieText(value) {
+  return String(value || "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
+}
+
+function viewMovie(id) {
+  window.location.href = "movie.html?id=" + encodeURIComponent(id);
+}
+
+loadMovies();
 </script>
 </body>
 </html>
