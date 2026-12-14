@@ -359,7 +359,7 @@ async function loadPendingPayments() {
     console.error(error);
     paymentList.textContent = "Could not load payments: " + error.message;
   }
-}
+} 
 
 async function updatePaymentStatus(paymentId, status) {
   if (!confirm("Are you sure you want to " + status + " this payment?")) {
