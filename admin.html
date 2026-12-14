@@ -295,10 +295,91 @@ async function adminLoginUser() {
 
     document.getElementById("adminLogin").style.display = "none";
 document.getElementById("adminDashboard").style.display = "block";
-    message.textContent = "";
+
+loadPendingPayments();
+
+message.textContent = "";
 
   } catch (error) {
     message.textContent = error.message;
+  }
+}
+
+async function loadPendingPayments() {
+  const paymentList = document.getElementById("pendingPayments");
+
+  paymentList.innerHTML = "Loading payments...";
+
+  try {
+    const snapshot = await db.collection("subscriptionPayments")
+      .where("status", "==", "pending")
+      .get();
+
+    if (snapshot.empty) {
+      paymentList.innerHTML = "No pending payments found.";
+      return;
+    }
+
+    paymentList.innerHTML = "";
+
+    snapshot.forEach((doc) => {
+      const payment = doc.data();
+
+      const item = document.createElement("div");
+      item.style.padding = "15px";
+      item.style.marginBottom = "12px";
+      item.style.border = "1px solid #ccc";
+      item.style.borderRadius = "10px";
+
+      const details = document.createElement("p");
+      details.textContent =
+        "Email: " + payment.email +
+        " | Phone: " + payment.phone +
+        " | Amount: UGX " + payment.amount +
+        " | Method: " + payment.paymentMethod +
+        " | Transaction ID: " + payment.transactionId;
+
+      item.appendChild(details);
+
+      const approve = document.createElement("button");
+      approve.textContent = "APPROVE";
+      approve.onclick = () => updatePaymentStatus(doc.id, "approved");
+
+      const reject = document.createElement("button");
+      reject.textContent = "REJECT";
+      reject.onclick = () => updatePaymentStatus(doc.id, "rejected");
+
+      item.appendChild(approve);
+      item.appendChild(reject);
+
+      paymentList.appendChild(item);
+    });
+
+  } catch (error) {
+    console.error(error);
+    paymentList.textContent = "Could not load payments: " + error.message;
+  }
+}
+
+async function updatePaymentStatus(paymentId, status) {
+  if (!confirm("Are you sure you want to " + status + " this payment?")) {
+    return;
+  }
+
+  try {
+    await db.collection("subscriptionPayments")
+      .doc(paymentId)
+      .update({
+        status: status,
+        verifiedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+
+    alert("Payment marked as " + status + ".");
+    loadPendingPayments();
+
+  } catch (error) {
+    console.error(error);
+    alert("Payment update failed: " + error.message);
   }
 }
 
