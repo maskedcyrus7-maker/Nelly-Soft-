@@ -269,7 +269,7 @@ auth.onAuthStateChanged(function(user) {
  if (user && user.uid === "m68PavFki8Obwlmrow423fjAtXT2") {
     login.style.display = "none";
     dashboard.style.display = "block";
-    loadSubscriptionPayments();
+    loadPendingPayments();
 } else {
     login.style.display = "block";
     dashboard.style.display = "none";
