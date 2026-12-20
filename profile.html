@@ -273,6 +273,10 @@ nav a.active {
 
 <h2>My Profile</h2>
 
+<button id="signInBtn" onclick="signInUser()">
+  🔑 Sign In
+</button>
+
 <section class="card">
 
   <div class="user">
@@ -323,7 +327,7 @@ nav a.active {
   </p>
 
   <div class="price">
-    UGX 5,000 <small>/ 30 days</small>
+    UGX 30000 <small>/ 30 days</small>
   </div>
 
   <button onclick="subscribe()">
@@ -468,16 +472,24 @@ auth.onAuthStateChanged(async function(user) {
 });
 
 
-function subscribe() {
-  alert("Subscription payment setup is coming next!");
+async function signInUser() {
+  const email = prompt("Enter your email:");
+  if (!email) return;
+
+  const password = prompt("Enter your password:");
+  if (!password) return;
+
+  try {
+    await auth.signInWithEmailAndPassword(email, password);
+    alert("Welcome to Nelly Soft!");
+    location.reload();
+  } catch (error) {
+    alert("Sign in failed. Check your email and password.");
+  }
 }
 
-function copyReferral() {
-  const code = document.getElementById("referralCode").innerText;
-
-  navigator.clipboard.writeText(code)
-    .then(() => alert("Referral code copied!"))
-    .catch(() => alert("Your code is " + code));
+function subscribe() {
+  alert("Subscription payment setup is coming next!");
 }
 </script>
 </body>
