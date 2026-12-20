@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up | Nelly Soft</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  background:#090b12;
+  color:white;
+  font-family:Arial,sans-serif;
+  margin:0;
+  padding:20px;
+}
+.card{
+  max-width:420px;
+  margin:40px auto;
+  background:#151b29;
+  padding:25px;
+  border-radius:15px;
+}
+h1{color:#e50914;text-align:center}
+h2{text-align:center}
+input,button{
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  border:1px solid #333;
+  border-radius:7px;
+  font-size:16px;
+}
+button{
+  background:#f5b942;
+  color:#111;
+  font-weight:bold;
+  cursor:pointer;
+}
+a{color:#f5b942}
+p{text-align:center}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>NELLY SOFT</h1>
+  <h2>Create Account</h2>
+
+  <form id="signupForm">
+    <input id="email" type="email"
+      placeholder="Email address" required>
+
+    <input id="password" type="password"
+      placeholder="Password (minimum 6 characters)"
+      minlength="6" required>
+
+    <input id="confirmPassword" type="password"
+      placeholder="Confirm password" required>
+
+    <button type="submit">Create Account</button>
+  </form>
+
+  <p id="message"></p>
+
+  <p><a href="profile.html">Already have an account? Sign In</a></p>
+  <p><a href="index.html">← Back to Home</a></p>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyAlKr0Mzvlvat0HPtd3GzOSJT39t7EpcSY",
+  authDomain: "nelly-soft.firebaseapp.com",
+  projectId: "nelly-soft",
+  storageBucket: "nelly-soft.firebasestorage.app",
+  messagingSenderId: "137872980393",
+  appId: "1:137872980393:web:631bf445f5db095a7a2cb8"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+document.getElementById("signupForm")
+.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const confirm = document.getElementById("confirmPassword").value;
+  const message = document.getElementById("message");
+
+  if (password !== confirm) {
+    message.textContent = "Passwords do not match.";
+    return;
+  }
+
+  try {
+    await firebase.auth()
+      .createUserWithEmailAndPassword(email, password);
+
+    message.textContent = "Account created successfully!";
+    window.location.href = "profile.html";
+
+  } catch (error) {
+    message.textContent = error.message;
+  }
+});
+</script>
+
+</body>
+</html>
